@@ -1,0 +1,25 @@
+# Env files
+.env
+*.local
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Composer / Python
+vendor/
+__pycache__/
+*.pyc
+.venv/
+
+# Docker volumes
+mysql_data/
+redis_data/

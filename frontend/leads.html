@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leads</title>
+</head>
+<body>
+
+<h1>Leads</h1>
+
+<form id="leadForm">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Lead Name"
+    >
+
+    <br><br>
+
+    <input
+        type="text"
+        name="phone"
+        placeholder="Phone"
+    >
+
+    <br><br>
+
+    <button type="submit">
+        Save Lead
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Lead List</h2>
+
+<div id="leadList"></div>
+
+<script>
+
+const form =
+    document.getElementById(
+        "leadForm"
+    );
+
+const leadList =
+    document.getElementById(
+        "leadList"
+    );
+
+async function loadLeads() {
+
+    const response =
+        await fetch(
+            "/astralyx/backend/get_leads.php"
+        );
+
+    const data =
+        await response.json();
+
+    if (!data.success) {
+
+        alert(data.message);
+
+        return;
+    }
+
+    leadList.innerHTML = "";
+
+    data.leads.forEach((lead) => {
+
+        leadList.innerHTML += `
+            <div>
+
+                <strong>
+                    ${lead.name}
+                </strong>
+
+                <br>
+
+                ${lead.phone}
+
+                <br><br>
+
+            </div>
+        `;
+    });
+}
+
+form.addEventListener(
+    "submit",
+    async (e) => {
+
+        e.preventDefault();
+
+        const formData =
+            new FormData(form);
+
+        const response =
+            await fetch(
+                "/astralyx/backend/create_lead.php",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+        const data =
+            await response.json();
+
+        alert(data.message);
+
+        if (data.success) {
+
+            form.reset();
+
+            loadLeads();
+        }
+
+    }
+);
+
+loadLeads();
+
+</script>
+
+</body>
+</html>
