@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+
+<h1>Login</h1>
+
+<form id="loginForm">
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Email"
+    >
+
+    <br><br>
+
+    <input
+        type="password"
+        name="password"
+        placeholder="Password"
+    >
+
+    <br><br>
+
+    <button type="submit">
+        Login
+    </button>
+
+</form>
+
+<script>
+
+const form =
+    document.getElementById(
+        "loginForm"
+    );
+
+form.addEventListener(
+    "submit",
+    async (e) => {
+
+        e.preventDefault();
+
+        const formData =
+            new FormData(form);
+
+        const response =
+            await fetch(
+                "/astralyx/backend/login.php",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+        const data =
+            await response.json();
+
+        console.log(data);
+
+        if (data.success) {
+
+            window.location.href =
+                "/astralyx/frontend/dashboard.php";
+
+        } else {
+
+            alert(data.message);
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
