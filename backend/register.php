@@ -17,8 +17,8 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-$name = $_POST["name"] ?? "";
-$email = $_POST["email"] ?? "";
+$name = trim($_POST["name"] ?? "");
+$email = trim($_POST["email"] ?? "");
 $password = $_POST["password"] ?? "";
 
 if (!$name || !$email || !$password) {
@@ -26,6 +26,26 @@ if (!$name || !$email || !$password) {
     echo json_encode([
         "success" => false,
         "message" => "Missing fields"
+    ]);
+
+    exit;
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Invalid email"
+    ]);
+
+    exit;
+}
+
+if (strlen($password) < 8) {
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Password must be at least 8 characters"
     ]);
 
     exit;
@@ -64,9 +84,13 @@ try {
 
 } catch(PDOException $e) {
 
+    $message = $e->getCode() === "23000"
+        ? "Email already registered"
+        : $e->getMessage();
+
     echo json_encode([
         "success" => false,
-        "message" => $e->getMessage()
+        "message" => $message
     ]);
 
 }

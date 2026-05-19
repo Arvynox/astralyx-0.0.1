@@ -1,81 +1,364 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Login</title>
-</head>
-<body>
-
-<h1>Login</h1>
-
-<form id="loginForm">
-
-    <input
-        type="email"
-        name="email"
-        placeholder="Email"
-    >
-
-    <br><br>
-
-    <input
-        type="password"
-        name="password"
-        placeholder="Password"
-    >
-
-    <br><br>
-
-    <button type="submit">
-        Login
-    </button>
-
-</form>
-
-<script>
-
-const form =
-    document.getElementById(
-        "loginForm"
-    );
-
-form.addEventListener(
-    "submit",
-    async (e) => {
-
-        e.preventDefault();
-
-        const formData =
-            new FormData(form);
-
-        const response =
-            await fetch(
-                "/astralyx/backend/login.php",
-                {
-                    method: "POST",
-                    body: formData
-                }
-            );
-
-        const data =
-            await response.json();
-
-        console.log(data);
-
-        if (data.success) {
-
-            window.location.href =
-                "/astralyx/frontend/dashboard.php";
-
-        } else {
-
-            alert(data.message);
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astralyx | Login</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --surface: #ffffff;
+            --ink: #17202f;
+            --muted: #64748b;
+            --line: #dfe5ee;
+            --brand: #0f766e;
+            --brand-dark: #115e59;
+            --blue: #2563eb;
+            --danger: #b42318;
+            --danger-bg: #fff1f0;
+            --shadow: 0 18px 42px rgba(22, 32, 47, 0.11);
         }
 
-    }
-);
+        * {
+            box-sizing: border-box;
+        }
 
-</script>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
 
+        a {
+            color: var(--brand);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .auth-shell {
+            display: grid;
+            grid-template-columns: minmax(320px, 0.9fr) minmax(360px, 1.1fr);
+            min-height: 100vh;
+        }
+
+        .brand-panel {
+            background: #111827;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 38px;
+        }
+
+        .brand {
+            align-items: center;
+            display: flex;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            background: var(--brand);
+            border-radius: 8px;
+            display: grid;
+            font-weight: 900;
+            height: 42px;
+            place-items: center;
+            width: 42px;
+        }
+
+        .brand small,
+        .value-list span {
+            color: #b6c2d2;
+        }
+
+        .brand strong {
+            display: block;
+            font-size: 18px;
+        }
+
+        .brand-copy h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            letter-spacing: 0;
+            line-height: 1.05;
+            margin: 0 0 18px;
+        }
+
+        .brand-copy p {
+            color: #cbd5e1;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+            max-width: 500px;
+        }
+
+        .value-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .value-list div {
+            align-items: center;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            padding: 13px 14px;
+        }
+
+        .form-panel {
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            padding: 32px;
+        }
+
+        .auth-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            max-width: 460px;
+            padding: 30px;
+            width: 100%;
+        }
+
+        .auth-card h2 {
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .auth-card p {
+            color: var(--muted);
+            margin: 8px 0 24px;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+        }
+
+        label {
+            color: var(--muted);
+            display: grid;
+            font-size: 13px;
+            font-weight: 800;
+            gap: 7px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        input {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--ink);
+            font: inherit;
+            min-height: 46px;
+            outline: none;
+            padding: 0 12px;
+            width: 100%;
+        }
+
+        input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .toggle-password {
+            background: transparent;
+            border: 0;
+            color: var(--brand);
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 900;
+            height: 34px;
+            padding: 0 8px;
+            position: absolute;
+            right: 6px;
+            top: 6px;
+        }
+
+        .password-input {
+            padding-right: 74px;
+        }
+
+        .button {
+            align-items: center;
+            background: var(--brand);
+            border: 0;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            font: inherit;
+            font-weight: 900;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 16px;
+        }
+
+        .button:hover {
+            background: var(--brand-dark);
+        }
+
+        .button:disabled {
+            cursor: wait;
+            opacity: 0.75;
+        }
+
+        .message {
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 12px;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.error {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .switch {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 840px) {
+            .auth-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                min-height: 300px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .brand-panel,
+            .form-panel {
+                padding: 22px;
+            }
+
+            .auth-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="auth-shell">
+        <section class="brand-panel">
+            <div class="brand">
+                <div class="brand-mark">A</div>
+                <div>
+                    <strong>Astralyx</strong>
+                    <small>Automation Console</small>
+                </div>
+            </div>
+
+            <div class="brand-copy">
+                <h1>Controla tus leads y WhatsApp desde una sola consola.</h1>
+                <p>Entra para revisar la cola, ejecutar la automatizacion y supervisar Evolution API sin salir del panel.</p>
+                <div class="value-list" aria-label="Resumen operativo">
+                    <div><strong>Leads</strong><span>Cola por usuario</span></div>
+                    <div><strong>WhatsApp</strong><span>Estado en vivo</span></div>
+                    <div><strong>Worker</strong><span>Ejecucion manual</span></div>
+                </div>
+            </div>
+
+            <small>v1 MVP</small>
+        </section>
+
+        <section class="form-panel">
+            <div class="auth-card">
+                <h2>Iniciar sesion</h2>
+                <p>Usa tu cuenta para volver al panel de Astralyx.</p>
+
+                <form id="loginForm">
+                    <div class="message error" id="message"></div>
+
+                    <label>
+                        Email
+                        <input type="email" name="email" autocomplete="email" placeholder="tu@email.com" required>
+                    </label>
+
+                    <label>
+                        Password
+                        <span class="input-wrap">
+                            <input class="password-input" id="password" type="password" name="password" autocomplete="current-password" placeholder="Tu password" required>
+                            <button class="toggle-password" type="button" data-target="password">Ver</button>
+                        </span>
+                    </label>
+
+                    <button class="button" id="submitButton" type="submit">Entrar al panel</button>
+                </form>
+
+                <div class="switch">
+                    No tienes cuenta? <a href="/astralyx/frontend/register.html">Crear cuenta</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const submitButton = document.getElementById("submitButton");
+
+        document.querySelectorAll(".toggle-password").forEach((button) => {
+            button.addEventListener("click", () => {
+                const input = document.getElementById(button.dataset.target);
+                const showing = input.type === "text";
+                input.type = showing ? "password" : "text";
+                button.textContent = showing ? "Ver" : "Ocultar";
+            });
+        });
+
+        function showError(text) {
+            message.textContent = text;
+            message.className = "message error show";
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            message.className = "message error";
+            submitButton.disabled = true;
+            submitButton.textContent = "Entrando...";
+
+            try {
+                const response = await fetch("/astralyx/backend/login.php", {
+                    method: "POST",
+                    body: new FormData(form)
+                });
+                const data = await response.json();
+
+                if (!data.success) {
+                    showError(data.message || "No se pudo iniciar sesion");
+                    return;
+                }
+
+                window.location.href = "/astralyx/frontend/dashboard.php";
+            } catch (error) {
+                showError("No se pudo conectar con el servidor");
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Entrar al panel";
+            }
+        });
+    </script>
 </body>
 </html>

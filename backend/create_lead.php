@@ -40,9 +40,9 @@ try {
 
     $sql = "
         INSERT INTO leads
-        (user_id, name, phone)
+        (user_id, name, phone, status)
         VALUES
-        (:user_id, :name, :phone)
+        (:user_id, :name, :phone, :status)
     ";
 
     $stmt = $conn->prepare($sql);
@@ -50,7 +50,8 @@ try {
     $stmt->execute([
         ":user_id" => $_SESSION["user_id"],
         ":name" => $name,
-        ":phone" => $phone
+        ":phone" => $phone,
+        ":status" => "pending"
     ]);
 
     echo json_encode([

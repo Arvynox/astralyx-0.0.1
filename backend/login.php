@@ -9,8 +9,18 @@ require "config/database.php";
 
 header("Content-Type: application/json");
 
-$email = $_POST["email"] ?? "";
+$email = trim($_POST["email"] ?? "");
 $password = $_POST["password"] ?? "";
+
+if (!$email || !$password) {
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Missing fields"
+    ]);
+
+    exit;
+}
 
 try {
 

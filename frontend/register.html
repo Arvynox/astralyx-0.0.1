@@ -1,80 +1,444 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Register</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astralyx | Registro</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --surface: #ffffff;
+            --ink: #17202f;
+            --muted: #64748b;
+            --line: #dfe5ee;
+            --brand: #0f766e;
+            --brand-dark: #115e59;
+            --blue: #2563eb;
+            --danger: #b42318;
+            --danger-bg: #fff1f0;
+            --ok: #15803d;
+            --ok-bg: #edfdf3;
+            --warn: #a16207;
+            --warn-bg: #fff8df;
+            --shadow: 0 18px 42px rgba(22, 32, 47, 0.11);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        a {
+            color: var(--brand);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .auth-shell {
+            display: grid;
+            grid-template-columns: minmax(360px, 1.1fr) minmax(320px, 0.9fr);
+            min-height: 100vh;
+        }
+
+        .form-panel {
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            padding: 32px;
+        }
+
+        .auth-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            max-width: 500px;
+            padding: 30px;
+            width: 100%;
+        }
+
+        .auth-card h1 {
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .auth-card p {
+            color: var(--muted);
+            margin: 8px 0 24px;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+        }
+
+        label {
+            color: var(--muted);
+            display: grid;
+            font-size: 13px;
+            font-weight: 800;
+            gap: 7px;
+        }
+
+        input {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--ink);
+            font: inherit;
+            min-height: 46px;
+            outline: none;
+            padding: 0 12px;
+            width: 100%;
+        }
+
+        input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .password-input {
+            padding-right: 74px;
+        }
+
+        .toggle-password {
+            background: transparent;
+            border: 0;
+            color: var(--brand);
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 900;
+            height: 34px;
+            padding: 0 8px;
+            position: absolute;
+            right: 6px;
+            top: 6px;
+        }
+
+        .button {
+            align-items: center;
+            background: var(--brand);
+            border: 0;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            font: inherit;
+            font-weight: 900;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 16px;
+        }
+
+        .button:hover {
+            background: var(--brand-dark);
+        }
+
+        .button:disabled {
+            cursor: wait;
+            opacity: 0.75;
+        }
+
+        .message {
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 11px 12px;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.error {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .message.ok {
+            background: var(--ok-bg);
+            color: var(--ok);
+        }
+
+        .strength {
+            background: #eef2f7;
+            border-radius: 999px;
+            height: 7px;
+            overflow: hidden;
+        }
+
+        .strength span {
+            background: var(--warn);
+            display: block;
+            height: 100%;
+            transition: width 0.2s ease, background 0.2s ease;
+            width: 20%;
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: -6px;
+        }
+
+        .brand-panel {
+            background: #111827;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 38px;
+        }
+
+        .brand {
+            align-items: center;
+            display: flex;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            background: var(--brand);
+            border-radius: 8px;
+            display: grid;
+            font-weight: 900;
+            height: 42px;
+            place-items: center;
+            width: 42px;
+        }
+
+        .brand small,
+        .checklist span {
+            color: #b6c2d2;
+        }
+
+        .brand strong {
+            display: block;
+            font-size: 18px;
+        }
+
+        .brand-copy h2 {
+            font-size: clamp(30px, 4vw, 44px);
+            line-height: 1.06;
+            margin: 0 0 18px;
+        }
+
+        .brand-copy p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .checklist {
+            display: grid;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .checklist div {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 13px 14px;
+        }
+
+        .checklist strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .switch {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 840px) {
+            .auth-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                min-height: 300px;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .brand-panel,
+            .form-panel {
+                padding: 22px;
+            }
+
+            .auth-card {
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
 <body>
+    <main class="auth-shell">
+        <section class="form-panel">
+            <div class="auth-card">
+                <h1>Crear cuenta</h1>
+                <p>Registra tu acceso para empezar a cargar leads y operar la automatizacion.</p>
 
-<h1>Register</h1>
+                <form id="registerForm">
+                    <div class="message" id="message"></div>
 
-<form id="registerForm">
+                    <label>
+                        Nombre
+                        <input type="text" name="name" autocomplete="name" placeholder="Tu nombre" required>
+                    </label>
 
-    <input
-        type="text"
-        name="name"
-        placeholder="Name"
-    >
+                    <label>
+                        Email
+                        <input type="email" name="email" autocomplete="email" placeholder="tu@email.com" required>
+                    </label>
 
-    <br><br>
+                    <label>
+                        Password
+                        <span class="input-wrap">
+                            <input class="password-input" id="password" type="password" name="password" autocomplete="new-password" placeholder="Minimo 8 caracteres" required>
+                            <button class="toggle-password" type="button" data-target="password">Ver</button>
+                        </span>
+                    </label>
 
-    <input
-        type="email"
-        name="email"
-        placeholder="Email"
-    >
+                    <div class="strength" aria-hidden="true"><span id="strengthBar"></span></div>
+                    <div class="hint" id="strengthText">Usa 8 caracteres o mas para proteger la cuenta.</div>
 
-    <br><br>
+                    <label>
+                        Confirmar password
+                        <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Repite tu password" required>
+                    </label>
 
-    <input
-        type="password"
-        name="password"
-        placeholder="Password"
-    >
+                    <button class="button" id="submitButton" type="submit">Crear cuenta</button>
+                </form>
 
-    <br><br>
+                <div class="switch">
+                    Ya tienes cuenta? <a href="/astralyx/frontend/login.html">Iniciar sesion</a>
+                </div>
+            </div>
+        </section>
 
-    <button type="submit">
-        Register
-    </button>
+        <section class="brand-panel">
+            <div class="brand">
+                <div class="brand-mark">A</div>
+                <div>
+                    <strong>Astralyx</strong>
+                    <small>Automation Console</small>
+                </div>
+            </div>
 
-</form>
+            <div class="brand-copy">
+                <h2>Tu sistema listo para vender con seguimiento.</h2>
+                <p>La cuenta separa tus leads, estados y ejecuciones para que el flujo de WhatsApp se mantenga ordenado.</p>
+                <div class="checklist" aria-label="Capacidades">
+                    <div><strong>Base de leads</strong><span>Alta rapida y seguimiento por estado.</span></div>
+                    <div><strong>Evolution API</strong><span>Conexion preparada para WhatsApp.</span></div>
+                    <div><strong>Panel operativo</strong><span>Metricas, filtros y acciones manuales.</span></div>
+                </div>
+            </div>
 
-<script>
+            <small>Cuenta local Astralyx</small>
+        </section>
+    </main>
 
-const form =
-    document.getElementById(
-        "registerForm"
-    );
+    <script>
+        const form = document.getElementById("registerForm");
+        const message = document.getElementById("message");
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const strengthBar = document.getElementById("strengthBar");
+        const strengthText = document.getElementById("strengthText");
+        const submitButton = document.getElementById("submitButton");
 
-form.addEventListener(
-    "submit",
-    async (e) => {
+        document.querySelectorAll(".toggle-password").forEach((button) => {
+            button.addEventListener("click", () => {
+                const input = document.getElementById(button.dataset.target);
+                const showing = input.type === "text";
+                input.type = showing ? "password" : "text";
+                button.textContent = showing ? "Ver" : "Ocultar";
+            });
+        });
 
-        e.preventDefault();
+        function passwordScore(value) {
+            let score = 0;
+            if (value.length >= 8) score += 1;
+            if (/[A-Z]/.test(value)) score += 1;
+            if (/[0-9]/.test(value)) score += 1;
+            if (/[^A-Za-z0-9]/.test(value)) score += 1;
+            return score;
+        }
 
-        const formData =
-            new FormData(form);
+        password.addEventListener("input", () => {
+            const score = passwordScore(password.value);
+            const width = [20, 35, 60, 82, 100][score];
+            const color = score <= 1 ? "#b42318" : score <= 2 ? "#a16207" : "#15803d";
+            const text = score <= 1 ? "Password debil" : score <= 2 ? "Password aceptable" : "Password fuerte";
 
-        const response =
-            await fetch(
-                "/astralyx/backend/register.php",
-                {
+            strengthBar.style.width = `${width}%`;
+            strengthBar.style.background = color;
+            strengthText.textContent = password.value ? text : "Usa 8 caracteres o mas para proteger la cuenta.";
+        });
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = `message ${type} show`;
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (password.value.length < 8) {
+                showMessage("El password debe tener al menos 8 caracteres", "error");
+                return;
+            }
+
+            if (password.value !== confirmPassword.value) {
+                showMessage("Los passwords no coinciden", "error");
+                return;
+            }
+
+            message.className = "message";
+            submitButton.disabled = true;
+            submitButton.textContent = "Creando...";
+
+            try {
+                const response = await fetch("/astralyx/backend/register.php", {
                     method: "POST",
-                    body: formData
+                    body: new FormData(form)
+                });
+                const data = await response.json();
+
+                if (!data.success) {
+                    showMessage(data.message || "No se pudo crear la cuenta", "error");
+                    return;
                 }
-            );
 
-        const data =
-            await response.json();
-
-        alert(data.message);
-
-        console.log(data);
-
-    }
-);
-
-</script>
-
+                showMessage("Cuenta creada. Te llevo al login...", "ok");
+                window.setTimeout(() => {
+                    window.location.href = "/astralyx/frontend/login.html";
+                }, 900);
+            } catch (error) {
+                showMessage("No se pudo conectar con el servidor", "error");
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Crear cuenta";
+            }
+        });
+    </script>
 </body>
 </html>
