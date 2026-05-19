@@ -4,6 +4,7 @@ session_start();
 
 if (!isset($_SESSION["user_id"])) {
 
+<<<<<<< HEAD
     header("Location: /astralyx/frontend/login.html");
     exit;
 }
@@ -361,3 +362,35 @@ try {
     </div>
 </body>
 </html>
+=======
+    header(
+        "Location: /astralyx/frontend/login.html"
+    );
+
+    exit;
+}
+
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h1>
+    Welcome to Astralyx Dashboard
+</h1>
+
+<p>
+    Session working correctly.
+</p>
+
+<a href="/astralyx/frontend/leads.html">
+    Go to Leads
+</a>
+
+</body>
+</html>
+>>>>>>> 4700651a57685574aaae467e49d1485da9863917

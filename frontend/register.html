@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<<<<<<< HEAD
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -442,3 +443,84 @@
     </script>
 </body>
 </html>
+=======
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+
+<h1>Register</h1>
+
+<form id="registerForm">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Name"
+    >
+
+    <br><br>
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Email"
+    >
+
+    <br><br>
+
+    <input
+        type="password"
+        name="password"
+        placeholder="Password"
+    >
+
+    <br><br>
+
+    <button type="submit">
+        Register
+    </button>
+
+</form>
+
+<script>
+
+const form =
+    document.getElementById(
+        "registerForm"
+    );
+
+form.addEventListener(
+    "submit",
+    async (e) => {
+
+        e.preventDefault();
+
+        const formData =
+            new FormData(form);
+
+        const response =
+            await fetch(
+                "/astralyx/backend/register.php",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+        const data =
+            await response.json();
+
+        alert(data.message);
+
+        console.log(data);
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+>>>>>>> 4700651a57685574aaae467e49d1485da9863917

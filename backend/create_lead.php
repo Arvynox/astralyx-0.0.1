@@ -40,9 +40,15 @@ try {
 
     $sql = "
         INSERT INTO leads
+<<<<<<< HEAD
         (user_id, name, phone, status)
         VALUES
         (:user_id, :name, :phone, :status)
+=======
+        (user_id, name, phone)
+        VALUES
+        (:user_id, :name, :phone)
+>>>>>>> 4700651a57685574aaae467e49d1485da9863917
     ";
 
     $stmt = $conn->prepare($sql);
@@ -50,8 +56,12 @@ try {
     $stmt->execute([
         ":user_id" => $_SESSION["user_id"],
         ":name" => $name,
+<<<<<<< HEAD
         ":phone" => $phone,
         ":status" => "pending"
+=======
+        ":phone" => $phone
+>>>>>>> 4700651a57685574aaae467e49d1485da9863917
     ]);
 
     echo json_encode([
@@ -66,4 +76,8 @@ try {
         "message" => $e->getMessage()
     ]);
 
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 4700651a57685574aaae467e49d1485da9863917

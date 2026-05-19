@@ -9,6 +9,7 @@ require "config/database.php";
 
 header("Content-Type: application/json");
 
+<<<<<<< HEAD
 $email = trim($_POST["email"] ?? "");
 $password = $_POST["password"] ?? "";
 
@@ -22,6 +23,11 @@ if (!$email || !$password) {
     exit;
 }
 
+=======
+$email = $_POST["email"] ?? "";
+$password = $_POST["password"] ?? "";
+
+>>>>>>> 4700651a57685574aaae467e49d1485da9863917
 try {
 
     $db = new Database();
@@ -83,4 +89,8 @@ try {
         "message" => $e->getMessage()
     ]);
 
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 4700651a57685574aaae467e49d1485da9863917

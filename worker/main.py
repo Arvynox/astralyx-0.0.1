@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from services.lead_service import get_leads
 from automation.evolution import ensure_instance_ready
 from automation.whatsapp import send_message
@@ -84,3 +85,64 @@ def process_leads():
 
 if __name__ == "__main__":
     process_leads()
+=======
+import pymysql
+import schedule
+import time
+
+db = pymysql.connect(
+    host="localhost",
+    user="root",
+    password="",
+    database="astralyx"
+)
+
+def process_leads():
+
+    cursor = db.cursor()
+
+    sql = """
+        SELECT id, name, phone
+        FROM leads
+        WHERE status = 'pending'
+    """
+
+    cursor.execute(sql)
+
+    leads = cursor.fetchall()
+
+    for lead in leads:
+
+        lead_id = lead[0]
+        name = lead[1]
+        phone = lead[2]
+
+        print(
+            f"Processing: {name} - {phone}"
+        )
+
+        update_sql = """
+            UPDATE leads
+            SET status = 'sent'
+            WHERE id = %s
+        """
+
+        cursor.execute(
+            update_sql,
+            (lead_id,)
+        )
+
+        db.commit()
+
+schedule.every(5).seconds.do(
+    process_leads
+)
+
+print("Worker running...")
+
+while True:
+
+    schedule.run_pending()
+
+    time.sleep(1)
+>>>>>>> 4700651a57685574aaae467e49d1485da9863917

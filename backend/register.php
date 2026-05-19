@@ -17,8 +17,13 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
+<<<<<<< HEAD
 $name = trim($_POST["name"] ?? "");
 $email = trim($_POST["email"] ?? "");
+=======
+$name = $_POST["name"] ?? "";
+$email = $_POST["email"] ?? "";
+>>>>>>> 4700651a57685574aaae467e49d1485da9863917
 $password = $_POST["password"] ?? "";
 
 if (!$name || !$email || !$password) {
@@ -31,6 +36,7 @@ if (!$name || !$email || !$password) {
     exit;
 }
 
+<<<<<<< HEAD
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
     echo json_encode([
@@ -51,6 +57,8 @@ if (strlen($password) < 8) {
     exit;
 }
 
+=======
+>>>>>>> 4700651a57685574aaae467e49d1485da9863917
 $passwordHash = password_hash(
     $password,
     PASSWORD_BCRYPT
@@ -84,6 +92,7 @@ try {
 
 } catch(PDOException $e) {
 
+<<<<<<< HEAD
     $message = $e->getCode() === "23000"
         ? "Email already registered"
         : $e->getMessage();
@@ -94,3 +103,11 @@ try {
     ]);
 
 }
+=======
+    echo json_encode([
+        "success" => false,
+        "message" => $e->getMessage()
+    ]);
+
+}
+>>>>>>> 4700651a57685574aaae467e49d1485da9863917
